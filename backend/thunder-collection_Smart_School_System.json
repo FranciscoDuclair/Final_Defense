@@ -1,0 +1,592 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Smart School System API",
+  "dateExported": "2024-01-01T00:00:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "name": "Authentication",
+      "items": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": {
+                "username": "admin",
+                "password": "password123"
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "headers": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": {
+                "username": "newuser",
+                "email": "newuser@school.com",
+                "password": "password123",
+                "firstName": "New",
+                "lastName": "User",
+                "phoneNumber": "+1234567890",
+                "roleId": 2
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "items": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/users",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "query": [
+              {
+                "name": "page",
+                "value": "1"
+              },
+              {
+                "name": "limit",
+                "value": "20"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/users",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "name": "username",
+                  "value": "teacher1",
+                  "type": "text"
+                },
+                {
+                  "name": "email",
+                  "value": "teacher1@school.com",
+                  "type": "text"
+                },
+                {
+                  "name": "password",
+                  "value": "password123",
+                  "type": "text"
+                },
+                {
+                  "name": "firstName",
+                  "value": "John",
+                  "type": "text"
+                },
+                {
+                  "name": "lastName",
+                  "value": "Doe",
+                  "type": "text"
+                },
+                {
+                  "name": "phoneNumber",
+                  "value": "+1234567890",
+                  "type": "text"
+                },
+                {
+                  "name": "roleId",
+                  "value": "4",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "items": [
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/students",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "query": [
+              {
+                "name": "page",
+                "value": "1"
+              },
+              {
+                "name": "limit",
+                "value": "20"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/students",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "name": "studentId",
+                  "value": "STU001",
+                  "type": "text"
+                },
+                {
+                  "name": "firstName",
+                  "value": "Alice",
+                  "type": "text"
+                },
+                {
+                  "name": "lastName",
+                  "value": "Johnson",
+                  "type": "text"
+                },
+                {
+                  "name": "dateOfBirth",
+                  "value": "2008-05-15",
+                  "type": "text"
+                },
+                {
+                  "name": "gender",
+                  "value": "Female",
+                  "type": "text"
+                },
+                {
+                  "name": "grade",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "name": "section",
+                  "value": "A",
+                  "type": "text"
+                },
+                {
+                  "name": "enrollmentDate",
+                  "value": "2024-01-01",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Verification (UC7)",
+      "items": [
+        {
+          "name": "Face Recognition Verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/verification/face",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": {
+                "studentId": "STU001",
+                "facialData": "base64_encoded_image_data",
+                "location": "Main Gate",
+                "coordinates": {
+                  "latitude": 40.7128,
+                  "longitude": -74.0060
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "QR Code Verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/verification/qr",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": {
+                "qrCode": "qr_code_data_here",
+                "location": "Classroom 101",
+                "coordinates": {
+                  "latitude": 40.7128,
+                  "longitude": -74.0060
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Verification History",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/verification/history/1",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notifications (UC4)",
+      "items": [
+        {
+          "name": "Create Notification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/notifications",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "name": "title",
+                  "value": "Important Announcement",
+                  "type": "text"
+                },
+                {
+                  "name": "message",
+                  "value": "Please attend the assembly tomorrow at 9 AM",
+                  "type": "text"
+                },
+                {
+                  "name": "type",
+                  "value": "announcement",
+                  "type": "text"
+                },
+                {
+                  "name": "priority",
+                  "value": "high",
+                  "type": "text"
+                },
+                {
+                  "name": "targetType",
+                  "value": "role",
+                  "type": "text"
+                },
+                {
+                  "name": "targetIds",
+                  "value": "[\"Student\", \"Parent\"]",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "query": [
+              {
+                "name": "page",
+                "value": "1"
+              },
+              {
+                "name": "limit",
+                "value": "20"
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Study Groups (UC8)",
+      "items": [
+        {
+          "name": "Create Study Group",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/study-groups",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": {
+                "name": "Math Study Group",
+                "description": "Advanced mathematics study group for grade 10",
+                "subject": "Mathematics",
+                "grade": "10",
+                "maxMembers": 15,
+                "isPrivate": false
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Study Groups",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/study-groups",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Join Study Group",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/study-groups/1/join",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "json",
+              "json": {
+                "joinCode": "optional_join_code"
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Library",
+      "items": [
+        {
+          "name": "Upload Library Item",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/library",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "name": "title",
+                  "value": "Mathematics Textbook",
+                  "type": "text"
+                },
+                {
+                  "name": "description",
+                  "value": "Advanced mathematics textbook for grade 10",
+                  "type": "text"
+                },
+                {
+                  "name": "category",
+                  "value": "Textbook",
+                  "type": "text"
+                },
+                {
+                  "name": "subject",
+                  "value": "Mathematics",
+                  "type": "text"
+                },
+                {
+                  "name": "grade",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "name": "file",
+                  "value": "",
+                  "type": "file"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Library Items",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/library",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "items": [
+        {
+          "name": "Get Dashboard Overview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/overview",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Get Verification Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/dashboard/verification-stats",
+            "headers": [
+              {
+                "name": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "query": [
+              {
+                "name": "period",
+                "value": "month"
+              }
+            ]
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "name": "Development",
+      "data": [
+        {
+          "name": "baseUrl",
+          "value": "http://localhost:5000/api"
+        },
+        {
+          "name": "authToken",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "Production",
+      "data": [
+        {
+          "name": "baseUrl",
+          "value": "https://api.smartschool.com/api"
+        },
+        {
+          "name": "authToken",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}
